@@ -10,10 +10,10 @@ A small Python AI agent that turns a one-line request into written content, such
 
 ## How to run
 
-You need Python 3 and an Anthropic API key (use is billed).
+You need Python 3 and a Google Gemini API key (there is a free tier).
 
 1. `pip install -r requirements.txt`
-2. `export ANTHROPIC_API_KEY="your-key-here"`
+2. `export GEMINI_API_KEY="your-key-here"`
 3. `python agent.py "your request"`
 
 ## Example
