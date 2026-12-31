@@ -2,24 +2,24 @@
 import sys
 from pathlib import Path
 
-import anthropic
+from google import genai
+from google.genai import types
 
-MODEL = "claude-sonnet-5-6"
+MODEL = "gemini-3.5-flash-lite"
 
 
-def ask(client: anthropic.Anthropic, instructions: str, text: str) -> str:
+def ask(client: genai.Client, instructions: str, text: str) -> str:
     """Send one request to the model and return its text reply."""
-    response = client.messages.create(
+    response = client.models.generate_content(
         model=MODEL,
-        max_tokens=4000,
-        system=instructions,
-        messages=[{"role": "user", "content": text}],
+        contents=text,
+        config=types.GenerateContentConfig(system_instruction=instructions),
     )
-    return "".join(block.text for block in response.content if block.type == "text")
+    return response.text or ""
 
 
 def run_agent(goal: str, max_reviews: int = 2) -> str:
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+    client = genai.Client()  # reads GEMINI_API_KEY
 
     print("Planning...")
     plan = ask(client, "Write a short outline for this request.", goal)
@@ -39,7 +39,7 @@ def run_agent(goal: str, max_reviews: int = 2) -> str:
             "If none are needed, reply with only APPROVED.",
             f"Request: {goal}\n\nDraft:\n{draft}",
         )
-        if review.strip() == "APPROVED":
+        if review.strip().startswith("APPROVED"):
             break
         draft = ask(
             client,
