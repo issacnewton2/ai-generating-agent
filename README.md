@@ -1,16 +1,31 @@
 # AI Generating Agent
 
-A small Python agent that plans, writes and then reviews content.
+A small Python AI agent that turns a one-line request into written content, such as blog posts, emails or captions.
 
-## Setup
+## How it works
 
-1. Install: `pip install -r requirements.txt`
-2. Set your `ANTHROPIC_API_KEY` (API use is billed).
+1. **Plan:** writes a short outline.
+2. **Write:** drafts the content.
+3. **Review:** checks and improves the draft, up to two rounds.
 
-## Usage
+## How to run
+
+You need Python 3 and an Anthropic API key (use is billed).
+
+1. `pip install -r requirements.txt`
+2. `export ANTHROPIC_API_KEY="your-key-here"`
+3. `python agent.py "your request"`
+
+## Example
 
 `python agent.py "Write a short blog post about learning to code"`
 
-The result is saved to `output.md`.
+The post is printed and saved to `output.md`.
 
-**Never upload your API key to GitHub.**
+## Status
+
+This is a new project.
+
+## License
+
+MIT
